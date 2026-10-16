@@ -70,7 +70,7 @@ BOOT
                                                          └─ SUMMARY
 ```
 
-Global clear transitions all open tabs to `SAFETY_GATE`. Routes never encode role, answer, progress, or date—only an allowlisted page/scenario ID after `#`.
+Global clear transitions the current tab and asks other currently open tabs to move to `SAFETY_GATE`; restored or suspended tabs may retain session state. Routes never encode role, answer, progress, or date—only an allowlisted page/scenario ID after `#`.
 
 ## Rule engine
 
@@ -90,7 +90,7 @@ Specimen notices use semantic HTML and repeated visible/text watermarks, not ima
 
 After same-origin document/assets, the app initiates no request. Disallow fetch, XHR, WebSocket, EventSource, beacon, remote import/font/image, telemetry, error reporting, CSP reporting, and background sync via design, static analysis, tests, and CSP.
 
-User-activated links may navigate to allowlisted HTTPS `ssa.gov`, `secure.ssa.gov`, `ecfr.gov`, and `ftc.gov`. Use `rel="noopener noreferrer"` for new tabs and show hostname.
+User-activated links may navigate to allowlisted exact HTTPS hosts `www.ssa.gov`, `secure.ssa.gov`, `www.ecfr.gov`, and `www.ftc.gov`. Use `rel="noopener noreferrer"` for new tabs and show hostname.
 
 Hash routes keep built-in route state out of HTTP request paths/referrers; `Referrer-Policy: no-referrer` is defense in depth. Host request metadata still exists.
 
