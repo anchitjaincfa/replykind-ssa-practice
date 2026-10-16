@@ -1,6 +1,6 @@
 # Product Plan
 
-Status: reviewed specification for a private synthetic demo  
+Status: AI-reviewed specification for a private synthetic demo; not yet reviewed by a benefits advocate, attorney, security auditor, or accessibility auditor  
 Source snapshot: 2026-10-16
 
 ## Product thesis and success
@@ -12,7 +12,7 @@ Success means a learner can explain:
 1. whether a fictional notice is within Title II scope;
 2. what reconsideration, waiver, repayment-rate change, and a combined request each ask SSA to decide;
 3. what evidence categories a person may need to discuss with SSA;
-4. who is helping, who may have authority, and who must sign; and
+4. why permission, authority, and signing differ—and why SSA, not this practice, decides who may act or sign; and
 5. why the real notice must be read and acted on promptly.
 
 Success is comprehension and safe handoff—not a favorable outcome, completed filing, lead, conversion, or recovered amount.
@@ -86,8 +86,8 @@ type Rule = {
 
 | Rule ID | Lesson | Sample-only behavior | Sources |
 |---|---|---|---|
-| `T2-RECON-60` | Reconsideration generally must be requested within 60 days after receipt. SSA generally presumes receipt five days after notice date unless shown otherwise; good cause may excuse lateness. | Show sample notice date +60 only as an intentionally earlier teaching marker. Explain receipt in prose. Never display +65 as a filing date. | `CFR-404.909`, `CFR-404.901`, `SSA-POMS-GN02201025` |
-| `T2-WAIVER-30` | A waiver request within 30 days after receipt prevents recovery from starting under the regulation. A later request stops recovery beginning with the month of request. Waiver may be requested at any time. | Show sample notice date +30 labeled “30-day rule example,” never “deadline,” “checkpoint,” or “safe date.” | `CFR-404.506`, `SSA-POMS-GN02210006`, `SSA-POMS-GN02250001` |
+| `T2-RECON-60` | Reconsideration generally must be requested within 60 days after receipt. SSA generally presumes receipt five days after notice date unless shown otherwise; good cause may excuse lateness. | Show sample notice date +60 only as an intentionally earlier teaching marker. Explain receipt in prose. Never display +65 as a filing date. | `CFR-404.909`, `CFR-404.901`, `CFR-404.911`, `SSA-POMS-GN02201025` |
+| `T2-WAIVER-30` | Under the regulation, if waiver is requested within 30 days after receiving a qualifying overpayment notice, SSA generally does not begin recovery until it makes an initial waiver determination. For later requests, SSA generally stops recovery starting when the request is received, until that determination. Waiver may be requested at any time. The notice and SSA control. | Show sample notice date +30 as an intentionally earlier teaching marker labeled “30-day rule example,” never “deadline,” “checkpoint,” or “safe date.” Explain that the rule runs from receipt. | `CFR-404.506`, `SSA-POMS-GN02210006`, `SSA-POMS-GN02250001` |
 | `T2-COMBINED` | Reconsideration and waiver can both be requested; SSA procedure generally addresses reconsideration first. | No date computation. | `SSA-POMS-GN02201023`, `SSA-POMS-GN02201025` |
 | `T2-SHORTER-NOTICE` | Some excluded notices have shorter periods. In some disability-cessation matters, continuation must be requested within 10 days after receipt. Read the notice now. | Never computes 10 days. | `CFR-404.1597A` |
 | `T2-WITHHOLDING` | Current Title II default withholding policy can change and the notice controls. | No withholding calculation. | `SSA-RESOLVE-OVERPAYMENT`, `SSA-EM25029REV` |
@@ -119,7 +119,7 @@ The role picker changes educational perspective only. It verifies nothing.
 | Role | Permission | Authority/signing lesson |
 |---|---|---|
 | Beneficiary/overpaid person | Acts for self | May sign own request; beneficiary and overpaid person are not always identical |
-| Helper | Ask before viewing or organizing another person’s information | Help alone does not authorize acting/signing; requester reviews and signs |
+| Helper | Ask before viewing or organizing another person’s information | Help alone does not authorize acting/signing; the requester, or someone SSA recognizes for them, reviews and signs |
 | Appointed representative | Claimant appointment and representative acceptance required | Current SSA-1696 process generally requires both signatures and SSA recognition; demo never verifies appointment |
 | Representative payee | Must act in beneficiary’s interest; conflicts can exist | Payee, appointed representative, guardian, requester, and liable person are distinct concepts |
 | Legal guardian | Follow actual authority and beneficiary abilities/preferences | Guardianship is not automatically payee status; SSA decides recognized authority |
@@ -155,8 +155,8 @@ Required states: inert loading; offline; source stale; safe mode; invalid/deep l
 - Default: memory/sessionStorage; subject to browser behavior.
 - Optional device progress: off by default; schema version and completed scenario/step IDs only. Never role, answers, timestamps, dates, money, or inferred interests. Browser may clear it.
 - Namespaced `rk.` keys. No state before `#`; every scenario ships in the same assets.
-- Clear: explain scope; confirm; delete all `rk.` storage and memory; notify tabs; verify; replace history with landing; show browser site-data instructions on failure.
-- Clear cannot erase browser history, cache, downloads, prints, screenshots, clipboard, backups, network/DNS records, Vercel/GitHub logs/cookies, or linked-site records.
+- Clear: explain scope; confirm; delete `rk.` keys in this tab and memory; ask other open tabs to reset; verify the current tab; replace history with landing; show browser site-data instructions on failure.
+- Clear cannot erase browser history, cache, downloads, prints, screenshots, clipboard, backups, network/DNS records, Vercel/GitHub logs/cookies, restored or suspended tab state, or linked-site records.
 
 ## Accessibility and acceptance
 
@@ -176,7 +176,7 @@ Release tests must prove:
 10. no app-origin request after initial same-origin assets;
 11. no app cookie, analytics, external font/embed, or service worker;
 12. default progress is session-scoped and device storage allowlisted;
-13. clear resets all `rk.` state across tabs and tells the truth;
+13. clear resets the current tab and asks other open tabs to reset, while disclosing restored/suspended-tab limits;
 14. deep links cannot bypass safety;
 15. keyboard, VoiceOver, reduced-motion, contrast, zoom, and print pass;
 16. unsupported/short-window states route away;
