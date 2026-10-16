@@ -1,5 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 
+const appOrigin = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://127.0.0.1:4173").origin;
+
 async function expectNamedControls(page: Page) {
   const unnamed = await page.locator("button, input, textarea, select, a[href]").evaluateAll((elements) =>
     elements
@@ -44,19 +46,18 @@ test("completes the guarded helper rehearsal and creates only a local receipt", 
   const unexpectedRequests: string[] = [];
   page.on("request", (request) => {
     const url = new URL(request.url());
-    if (url.origin !== "http://127.0.0.1:4173") unexpectedRequests.push(`${request.method()} ${request.url()}`);
+    if (url.origin !== appOrigin) unexpectedRequests.push(`${request.method()} ${request.url()}`);
   });
 
   await enterPractice(page);
-  const confirmations = page.getByLabel("I matched this date to the notice.");
-  await expect(confirmations).toHaveCount(2);
-  await confirmations.nth(0).check();
-  await confirmations.nth(1).check();
+  await page.getByLabel("I matched this date to the original notice.").check();
+  await expect(page.getByText("Estimated appeal window", { exact: true })).toBeVisible();
+  await page.getByLabel("I understand these are estimates, not guaranteed deadlines.").check();
   await page.getByTestId("continue").click();
 
   await page.getByTestId("role-helper").click();
   await page.getByTestId("continue").click();
-  await expect(page.getByTestId("action-evidence")).toBeVisible();
+  await expect(page.getByTestId("action-reconsideration")).toBeVisible();
   await page.getByTestId("continue").click();
 
   for (const label of [
