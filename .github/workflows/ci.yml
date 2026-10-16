@@ -11,7 +11,7 @@ permissions:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   quality:
@@ -23,14 +23,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        shell: bash
-        run: |
-          if [[ -f package-lock.json ]]; then
-            npm ci
-          else
-            npm install --no-audit --no-fund
-          fi
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
       - name: Validate source and fixtures
         run: node scripts/validate-source.mjs
       - name: Typecheck
@@ -49,7 +44,7 @@ jobs:
           retention-days: 7
 
   browser:
-    name: Browser smoke, accessibility, and print
+    name: Browser smoke, labels, network, and print canaries
     needs: quality
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -58,14 +53,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install dependencies
-        shell: bash
-        run: |
-          if [[ -f package-lock.json ]]; then
-            npm ci
-          else
-            npm install --no-audit --no-fund
-          fi
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
       - name: Run browser tests
