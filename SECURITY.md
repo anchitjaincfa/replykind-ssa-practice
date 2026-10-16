@@ -26,7 +26,7 @@ Prohibited data: real names; SSNs/claim numbers; notice dates; addresses/contact
 | State in logs/referrers | Hash routes; no sensitive/query state; same assets; no-referrer | Host still sees visit metadata and `/` |
 | Tracking/injection | No analytics, SDK, font, embed, widget, toolbar, CSP report, or service worker | Host access/security layer can set cookies/log requests |
 | Unauthorized release | Private repo/deploy, branch protection, least privilege, release checklist | Account compromise/config drift |
-| Expiry bypass | Build and client gates; daily external probe | Device clock can be wrong/manipulated |
+| Expiry bypass | Build and client gates; a daily external probe checks the deployed artifact’s source date | Device clock can be wrong/manipulated |
 | Testers send case data | Briefing, no UI channel, quarantine/deletion process | People may still email maintainers |
 
 ## Browser storage and erasure
@@ -39,12 +39,12 @@ Clear:
 
 1. explains what is and is not cleared;
 2. deletes all `rk.` keys from localStorage/sessionStorage and clears memory;
-3. resets other same-origin tabs;
+3. asks other currently open same-origin tabs to reset;
 4. replaces history with landing;
 5. verifies absence; and
 6. on failure, gives browser site-data instructions.
 
-It cannot remove history/cache, downloads, prints, screenshots, clipboard, device/cloud backups, network/DNS records, Vercel/GitHub logs, platform cookies, or linked-site data. Never say “erase everything,” “anonymous,” “nothing is stored,” “no logs,” or “no tracking.”
+It cannot remove history/cache, downloads, prints, screenshots, clipboard, device/cloud backups, network/DNS records, Vercel/GitHub logs, platform cookies, restored or suspended tab state, or linked-site data. Never say “erase everything,” “anonymous,” “nothing is stored,” “no logs,” or “no tracking.”
 
 ## Browser controls
 
@@ -67,7 +67,7 @@ Content-Security-Policy:
   manifest-src 'self';
   worker-src 'none';
   require-trusted-types-for 'script';
-  trusted-types default;
+  trusted-types 'none';
 Referrer-Policy: no-referrer
 X-Content-Type-Options: nosniff
 Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
