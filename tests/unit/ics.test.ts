@@ -9,7 +9,7 @@ describe("buildDeadlineICS", () => {
     expect(calendar).toContain("DTSTART;VALUE=DATE:20261207\r\n");
     expect(calendar).toContain("DTEND;VALUE=DATE:20261208\r\n");
     expect(calendar).toContain("SUMMARY:Review estimated SSA response window (practice)");
-    expect(calendar).toContain("DESCRIPTION:Practice estimate only. Confirm timing directly with SSA.");
+    expect(calendar).toContain("DESCRIPTION:Practice reminder only. Confirm timing directly with SSA.");
     expect(calendar).toMatch(/\r\nEND:VCALENDAR$/);
     expect(calendar.replaceAll("\r\n", "")).not.toContain("\n");
   });
