@@ -4,19 +4,21 @@ import { OFFICIAL_SOURCES } from "../../src/data/sources";
 
 describe("synthetic fixture", () => {
   it("is explicit, coherent, and non-identifying", () => {
-    expect(`${SYNTHETIC_NOTICE.title} ${SYNTHETIC_NOTICE.subject} ${SYNTHETIC_NOTICE.summary}`).toMatch(/synthetic/i);
+    expect(`${SYNTHETIC_NOTICE.title} ${SYNTHETIC_NOTICE.summary}`).toMatch(/synthetic/i);
     expect(SYNTHETIC_NOTICE.id).toMatch(/^RK-/);
+    expect(SYNTHETIC_NOTICE.program).toBe("Title II");
     expect(SYNTHETIC_NOTICE.confidence).toBeGreaterThanOrEqual(0);
     expect(SYNTHETIC_NOTICE.confidence).toBeLessThanOrEqual(1);
-    expect(SYNTHETIC_NOTICE.statedWages).toBeGreaterThanOrEqual(0);
-    expect(Date.parse(SYNTHETIC_NOTICE.responseDate)).toBeGreaterThan(Date.parse(SYNTHETIC_NOTICE.noticeDate));
+    expect(SYNTHETIC_NOTICE.overpaymentAmount).toBeGreaterThan(0);
+    expect(SYNTHETIC_NOTICE.explanationChoices.length).toBeGreaterThanOrEqual(3);
+    expect(SYNTHETIC_NOTICE.explanationChoices.every((choice) => choice.trim().length > 20)).toBe(true);
     expect(JSON.stringify(SYNTHETIC_NOTICE)).not.toMatch(/\b\d{3}-\d{2}-\d{4}\b/);
   });
 });
 
 describe("official sources", () => {
   it("uses unique, HTTPS-only SSA destinations", () => {
-    expect(OFFICIAL_SOURCES.length).toBeGreaterThanOrEqual(2);
+    expect(OFFICIAL_SOURCES.length).toBeGreaterThanOrEqual(3);
     const hrefs = OFFICIAL_SOURCES.map(({ href }) => href);
     expect(new Set(hrefs).size).toBe(hrefs.length);
     for (const source of OFFICIAL_SOURCES) {
