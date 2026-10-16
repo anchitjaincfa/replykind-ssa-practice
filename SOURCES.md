@@ -36,11 +36,19 @@ The actual notice and SSA’s case-specific determination control real action.
 - Volatility: low; verify before release/annually.
 - verifiedOn: 2026-10-16
 
+### `CFR-404.911` — good cause for missing a deadline
+
+- https://www.ecfr.gov/current/title-20/chapter-III/part-404/subpart-J/section-404.911
+- U.S. Government eCFR
+- Use: factors SSA considers when deciding whether good cause exists for missing a review deadline.
+- Caution: the demo does not decide good cause.
+- verifiedOn: 2026-10-16
+
 ### `CFR-404.506` — waiver and recovery
 
 - https://www.ecfr.gov/current/title-20/chapter-III/part-404/subpart-F/section-404.506
 - U.S. Government eCFR
-- Use: recovery does not begin when waiver is requested within 30 days after receipt; later requests stop recovery beginning with month of request; waiver standards.
+- Use: under paragraph (c), if waiver is requested within 30 days after receipt of a qualifying overpayment notice, SSA generally does not begin recovery until its initial waiver determination; for later requests, SSA generally stops recovery starting when received until that determination; waiver standards.
 - Caution: 30 days is not a waiver filing deadline and is not a case-specific promise.
 - Volatility: low; verify before release/annually.
 - verifiedOn: 2026-10-16
@@ -58,7 +66,7 @@ The actual notice and SSA’s case-specific determination control real action.
 - https://www.ssa.gov/manage-benefits/resolve-overpayment
 - Social Security Administration
 - Use: public distinctions among repayment, waiver, and appeal; current public recovery description.
-- Caution: high volatility; never use alone for a deadline/rate.
+- Caution: covers Title II and Title XVI; use only Title II provisions. High volatility; never use alone for a deadline/rate.
 - Review: before release and every 30 days during pilot.
 - verifiedOn: 2026-10-16
 
@@ -67,6 +75,7 @@ The actual notice and SSA’s case-specific determination control real action.
 - https://www.ssa.gov/forms/ssa-632.html
 - https://www.ssa.gov/forms/ssa-632-bk.pdf
 - Use: waiver/reconsideration distinction, criteria, official destination/channels.
+- Caution: covers Title II and Title XVI; use only Title II provisions.
 - Link only; never host, clone, prefill, or reproduce.
 - verifiedOn: 2026-10-16
 
@@ -82,7 +91,7 @@ The actual notice and SSA’s case-specific determination control real action.
 
 - https://www.ssa.gov/forms/ssa-634.html
 - Use: existence/destination of repayment-rate request.
-- Caution: no claim that it is an appeal, waiver, or stay.
+- Caution: covers Title II and Title XVI; use only Title II provisions. No claim that it is an appeal, waiver, or stay.
 - verifiedOn: 2026-10-16
 
 ### `SSA-POMS-GN02201023` — Title II waiver processing
@@ -113,7 +122,7 @@ The actual notice and SSA’s case-specific determination control real action.
 
 - https://secure.ssa.gov/poms.nsf/lnx/0202250001
 - Use: standards; waiver can be requested at any time; requester roles including overpaid person, payee, appointed representative, guardian, and legal estate representative.
-- Caution: role does not decide liability, authority in another process, fault, or outcome.
+- Caution: covers Title II and Title XVI; use only Title II provisions. Role does not decide liability, authority in another process, fault, or outcome.
 - Review: before release and every 30 days during pilot.
 - verifiedOn: 2026-10-16
 
@@ -121,13 +130,14 @@ The actual notice and SSA’s case-specific determination control real action.
 
 - https://secure.ssa.gov/poms.nsf/lnx/0202250005
 - Use: fault is individual; overpayment is not itself a fault finding; payee/beneficiary distinctions.
+- Caution: covers Title II and Title XVI; use only Title II provisions.
 - verifiedOn: 2026-10-16
 
 ### `SSA-POMS-GN02270003` — personal conference
 
 - https://secure.ssa.gov/poms.nsf/lnx/0202270003
 - Use: waiver procedure can include file review/personal conference before certain adverse decisions.
-- Caution: no case-specific entitlement/scheduling claim.
+- Caution: covers Title II and Title XVI; use only Title II provisions. No case-specific entitlement/scheduling claim.
 - verifiedOn: 2026-10-16
 
 ### `SSA-EM25029REV` — current Title II recovery policy
@@ -141,7 +151,7 @@ The actual notice and SSA’s case-specific determination control real action.
 ### `SSA-1696` — appointment of representative
 
 - https://www.ssa.gov/forms/ssa-1696.html
-- https://www.ssa.gov/online/ssa-1696.pdf
+- https://www.ssa.gov/forms/ssa-1696.pdf
 - https://www.ssa.gov/representation/
 - Use: informal help versus appointment; current process generally requires claimant/representative signatures; SSA recognition.
 - Caution: demo never verifies appointment, authority, or fees.
