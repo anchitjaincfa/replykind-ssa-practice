@@ -20,7 +20,7 @@ export default defineConfig({
   webServer: isExternal
     ? undefined
     : {
-        command: "npm run build && npm run start -- -H 127.0.0.1 -p 4173",
+        command: "npm run build && node scripts/serve-static.mjs",
         url: "http://127.0.0.1:4173",
         reuseExistingServer: !process.env.CI,
         timeout: 120_000,
