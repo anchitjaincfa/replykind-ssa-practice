@@ -1,0 +1,2 @@
+export type OfficialSource = { label: string; href: string; purpose: string };
+export const OFFICIAL_SOURCES: OfficialSource[] = [{ label: "Social Security Administration", href: "https://www.ssa.gov/", purpose: "Verify contact details, current forms, and filing instructions." },{ label: "SSA Office Locator", href: "https://www.ssa.gov/locator/", purpose: "Find an official office using SSA's own directory." }];

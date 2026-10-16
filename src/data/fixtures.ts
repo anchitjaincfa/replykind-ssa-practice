@@ -1,0 +1,2 @@
+export type NoticeFixture = { id: string; title: string; subject: string; noticeDate: string; responseDate: string; statedWages: number; confidence: number; summary: string; };
+export const SYNTHETIC_NOTICE: NoticeFixture = { id: "RK-1048", title: "Benefit amount review", subject: "Synthetic wage record correction", noticeDate: "2026-10-08", responseDate: "2026-12-07", statedWages: 2410, confidence: 0.94, summary: "The wage amount may have changed the monthly benefit. Check the figure and pair any correction with supporting records." };
