@@ -3,8 +3,8 @@ import { evaluateRoute, type Role } from "../../src/engine/rules";
 import { canSimulateFiling, PRACTICE_ACKNOWLEDGEMENT } from "../../src/engine/tripwire";
 
 describe("evaluateRoute", () => {
-  it("keeps an on-time recipient practice route normal", () => {
-    expect(evaluateRoute({ role: "recipient", late: false, withholding: false, actions: ["evidence"] })).toEqual({
+  it("keeps an on-time Title II recipient practice route normal", () => {
+    expect(evaluateRoute({ role: "recipient", late: false, withholding: false, actions: ["reconsideration"] })).toEqual({
       level: "normal",
       reasons: [],
       signer: "recipient",
@@ -12,24 +12,30 @@ describe("evaluateRoute", () => {
   });
 
   it.each([
-    [true, false, "stated response date has passed"],
+    [true, false, "estimated response window may have passed"],
     [false, true, "withheld or reduced"],
   ] as const)("routes urgent facts out (late=%s, withholding=%s)", (late, withholding, phrase) => {
-    const result = evaluateRoute({ role: "representative", late, withholding, actions: ["review"] });
+    const result = evaluateRoute({ role: "representative", late, withholding, actions: ["waiver"] });
     expect(result.level).toBe("route-out");
     expect(result.signer).toBe("representative");
     expect(result.reasons.join(" ")).toContain(phrase);
   });
 
-  it("requires a proper signer when the user is only helping", () => {
-    const result = evaluateRoute({ role: "helper", late: false, withholding: false, actions: ["time"] });
+  it("routes SSI facts out of the Title II prototype", () => {
+    const result = evaluateRoute({ role: "recipient", late: false, withholding: false, ssi: true, actions: ["repayment"] });
+    expect(result.level).toBe("route-out");
+    expect(result.reasons.join(" ")).toMatch(/SSI rules.*can differ/i);
+  });
+
+  it("requires an SSA-recognized signer when the user is only helping", () => {
+    const result = evaluateRoute({ role: "helper", late: false, withholding: false, actions: ["repayment"] });
     expect(result.level).toBe("attention");
-    expect(result.signer).toBe("recipient-or-recognized-representative");
-    expect(result.reasons).toHaveLength(1);
+    expect(result.signer).toBe("recipient-or-ssa-recognized-signer");
+    expect(result.reasons.join(" ")).toMatch(/cannot sign.*recognized/i);
   });
 
   it.each<Role>(["recipient", "representative", "helper"])("preserves escalation for %s", (role) => {
-    expect(evaluateRoute({ role, late: true, withholding: true, actions: ["payment"] }).level).toBe("route-out");
+    expect(evaluateRoute({ role, late: true, withholding: true, actions: ["repayment"] }).level).toBe("route-out");
   });
 });
 
