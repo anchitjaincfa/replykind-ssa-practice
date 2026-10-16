@@ -7,7 +7,7 @@ describe("buildDeadlineICS", () => {
     expect(calendar).toMatch(/^BEGIN:VCALENDAR\r\n/);
     expect(calendar).toContain("DTSTART;VALUE=DATE:20261207\r\n");
     expect(calendar).toContain("DTEND;VALUE=DATE:20261208\r\n");
-    expect(calendar).toContain("SUMMARY:Review response deadline (practice)");
+    expect(calendar).toContain("SUMMARY:Review estimated SSA response window (practice)");
     expect(calendar).toContain("DESCRIPTION:Practice reminder only.");
     expect(calendar).toMatch(/\r\nEND:VCALENDAR$/);
     expect(calendar.replaceAll("\r\n", "")).not.toContain("\n");
