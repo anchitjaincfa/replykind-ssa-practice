@@ -3,6 +3,7 @@ import { extname, join, relative } from "node:path";
 
 const root = process.cwd();
 const required = [
+  "app/page.tsx",
   "src/data/fixtures.ts",
   "src/data/sources.ts",
   "src/engine/deadlines.ts",
@@ -31,14 +32,27 @@ for (const file of required) {
   }
 }
 
-const files = await sourceFiles(join(root, "src"));
+const files = (await Promise.all(["app", "src"].map((directory) => sourceFiles(join(root, directory))))).flat();
+const relativeFiles = files.map((file) => relative(root, file));
+if (!relativeFiles.includes("app/page.tsx")) failures.push("Privacy validation did not include app/page.tsx");
+
+const networkPatterns = [
+  /\bfetch\s*\(/,
+  /\bXMLHttpRequest\b/,
+  /\bWebSocket\s*\(/,
+  /\bEventSource\s*\(/,
+  /navigator\.sendBeacon\s*\(/,
+  /\bRTCPeerConnection\s*\(/,
+  /\bnew\s+Image\s*\(/,
+  /\bimport\s*\(\s*["']https?:\/\//,
+];
 for (const file of files) {
   const text = await readFile(file, "utf8");
   const name = relative(root, file);
-  if (/\b\d{3}-\d{2}-\d{4}\b/.test(text)) {
+  if (/\b\d{3}[ -]?\d{2}[ -]?\d{4}\b/.test(text)) {
     failures.push(`${name} contains an SSN-shaped value; fixtures must never resemble real identifiers`);
   }
-  if (/\b(fetch|XMLHttpRequest|WebSocket)\s*\(|navigator\.sendBeacon\s*\(/.test(text)) {
+  if (networkPatterns.some((pattern) => pattern.test(text))) {
     failures.push(`${name} introduces a network-capable client API; practice data must remain local`);
   }
 }
@@ -60,5 +74,5 @@ if (failures.length) {
   console.error(failures.map((failure) => `- ${failure}`).join("\n"));
   process.exitCode = 1;
 } else {
-  console.log(`Validated ${files.length} source modules: synthetic data, local-only behavior, and SSA source provenance.`);
+  console.log(`Validated ${files.length} app/source modules: synthetic data, local-only behavior, and SSA source provenance.`);
 }
