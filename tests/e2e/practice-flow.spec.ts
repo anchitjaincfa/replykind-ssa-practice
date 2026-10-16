@@ -99,6 +99,8 @@ test("loads a labelled workspace with the deployed privacy policy", async ({ pag
   const response = await page.goto("/");
   expect(response).not.toBeNull();
   expect(await response?.headerValue("content-security-policy")).toContain("connect-src 'none'");
+  expect(await response?.headerValue("x-robots-tag")).toContain("noindex");
+  expect(await response?.headerValue("referrer-policy")).toBe("no-referrer");
   await expect(page).toHaveTitle(/ReplyKind.*SSA Reply Practice/i);
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toHaveCount(1);
